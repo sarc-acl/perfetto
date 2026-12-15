@@ -15,7 +15,11 @@
 @import "../theme";
 
 .pf-cursor-tooltip {
-  position: absolute;
+  // Sokatoa: fixed like Popper's strategy in cursor_tooltip.ts, so the
+  // position never switches while the tooltip is mounted. Switching from
+  // absolute to fixed and later removing the element crashes Chromium 149-159
+  // (fixed in 160 by https://crrev.com/c/8818730).
+  position: fixed;
   background: var(--pf-color-background);
 
   z-index: 10;
